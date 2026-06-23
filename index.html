@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sriyash Kothekar | Engineer & SaaS Specialist</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Sriyash Kothekar | UI Engineer & Merchant Success</title>
     <style>
-        /* --- CSS VARIABLES & RESET --- */
+        /* =========================================
+           1. CSS Variables & Reset
+           ========================================= */
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent: #38bdf8; /* Sky Blue */
-            --accent-hover: #0ea5e9;
-            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            --transition: all 0.3s ease;
+            --bg-color: #050505;
+            --surface-color: rgba(255, 255, 255, 0.03);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --accent-color: #00f2fe;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         * {
@@ -24,537 +25,656 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: var(--font-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-primary);
+            color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        ul { list-style: none; }
+        /* Ambient Background Glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(79, 172, 254, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
 
-        /* --- LAYOUT UTILITIES --- */
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 2rem;
         }
 
-        section {
-            padding: 80px 0;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 40px;
-            text-align: center;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* --- NAVIGATION --- */
+        /* =========================================
+           2. Glassmorphism Navigation
+           ========================================= */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            background: rgba(5, 5, 5, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--surface-border);
             z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
-        .nav-container {
+        .nav-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 70px;
         }
 
         .logo {
             font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent);
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .nav-links {
             display: flex;
-            gap: 30px;
+            gap: 2rem;
+            list-style: none;
         }
 
         .nav-links a {
             font-size: 0.9rem;
             font-weight: 500;
-            color: var(--text-secondary);
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-gradient);
+            transition: var(--transition-smooth);
         }
 
         .nav-links a:hover {
-            color: var(--accent);
+            color: var(--text-main);
         }
 
-        /* --- HERO SECTION --- */
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* =========================================
+           3. Hero Section (Animated Typography)
+           ========================================= */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding-top: 70px; /* Offset for fixed nav */
+            padding-top: 80px; /* Offset for navbar */
         }
 
-        .hero-content h1 {
-            font-size: 4rem;
-            margin-bottom: 10px;
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .greeting {
+            color: var(--accent-color);
+            font-family: monospace;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: block;
+            letter-spacing: 2px;
+        }
+
+        .title {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
             line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
         }
 
-        .hero-content p {
-            font-size: 1.5rem;
-            color: var(--text-secondary);
-            margin-bottom: 30px;
-        }
-
-        .typewriter {
-            color: var(--accent);
+        .subtitle {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--text-muted);
             font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
         }
 
         .btn {
             display: inline-block;
-            padding: 12px 30px;
-            background: var(--accent);
-            color: var(--bg-color);
-            border-radius: 5px;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
             font-weight: 600;
-            margin: 0 10px;
-            border: 2px solid var(--accent);
+            transition: var(--transition-smooth);
+            cursor: pointer;
         }
 
-        .btn:hover {
-            background: transparent;
-            color: var(--accent);
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.5);
         }
 
         .btn-outline {
             background: transparent;
-            color: var(--accent);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            margin-left: 1rem;
         }
 
         .btn-outline:hover {
-            background: var(--accent);
-            color: var(--bg-color);
+            background: rgba(0, 242, 254, 0.1);
+            transform: translateY(-3px);
         }
 
-        /* --- SKILLS SECTION --- */
+        /* =========================================
+           4. Section Layouts & Utilities
+           ========================================= */
+        section {
+            padding: 8rem 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            margin-bottom: 4rem;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 1px;
+            background: var(--surface-border);
+            flex-grow: 1;
+            margin-left: 2rem;
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+            font-family: monospace;
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* =========================================
+           5. Skills (CSS Grid)
+           ========================================= */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
         }
 
-        .skill-card {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 10px;
+        .skill-tag {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            padding: 1rem;
+            border-radius: 8px;
             text-align: center;
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: var(--transition);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(5px);
         }
 
-        .skill-card:hover {
+        .skill-tag:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
             transform: translateY(-5px);
-            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
         }
 
-        .skill-card i {
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 15px;
-        }
-
-        .skill-card h3 {
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-
-        .skill-tags span {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--accent);
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            margin: 3px;
-        }
-
-        /* --- EXPERIENCE SECTION (Timeline) --- */
+        /* =========================================
+           6. Experience (Custom CSS Timeline)
+           ========================================= */
         .timeline {
             position: relative;
             max-width: 800px;
             margin: 0 auto;
         }
 
-        .timeline::after {
+        .timeline::before {
             content: '';
             position: absolute;
-            width: 2px;
-            background: var(--card-bg);
+            left: 0;
             top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -1px;
+            height: 100%;
+            width: 2px;
+            background: var(--surface-border);
         }
 
         .timeline-item {
-            padding: 10px 40px;
             position: relative;
-            width: 50%;
-            box-sizing: border-box;
+            padding-left: 3rem;
+            margin-bottom: 4rem;
         }
 
-        .timeline-item::after {
+        /* The timeline dot */
+        .timeline-item::before {
             content: '';
             position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--accent);
+            left: -6px;
+            top: 0;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
-            top: 15px;
-            z-index: 1;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-color);
+            transition: var(--transition-smooth);
         }
 
-        .left { left: 0; text-align: right; }
-        .right { left: 50%; text-align: left; }
-
-        .left::after { right: -10px; }
-        .right::after { left: -10px; }
-
-        .content {
-            padding: 20px 30px;
-            background: var(--card-bg);
-            border-radius: 8px;
-            position: relative;
+        .timeline-item:hover::before {
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
         }
 
-        .date {
-            font-size: 0.85rem;
-            color: var(--accent);
-            margin-bottom: 5px;
-            display: block;
-            font-weight: 600;
+        .timeline-date {
+            font-family: monospace;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
         }
 
-        /* --- PROJECTS SECTION --- */
-        .project-grid {
+        .timeline-role {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-company {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-desc li {
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            margin-left: 1.5rem;
+        }
+
+        /* =========================================
+           7. Projects (Advanced Grid & Hover Reveals)
+           ========================================= */
+        .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
         }
 
         .project-card {
-            background: var(--card-bg);
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
             border-radius: 12px;
+            padding: 2rem;
+            position: relative;
             overflow: hidden;
-            transition: var(--transition);
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        /* Hover gradient sweep effect */
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition-smooth);
         }
 
         .project-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        .project-info {
-            padding: 25px;
+        .project-card:hover::before {
+            opacity: 0.05;
         }
 
-        .project-info h3 {
-            margin-bottom: 10px;
+        .project-card:hover h3 {
+            color: var(--accent-color);
+        }
+
+        .project-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 1.5rem;
         }
-        
-        .project-info p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 20px;
+
+        .project-icon {
+            font-size: 2rem;
         }
 
         .project-links a {
+            color: var(--text-muted);
+            margin-left: 1rem;
+            transition: var(--transition-smooth);
+            font-family: monospace;
             font-size: 0.9rem;
-            color: var(--accent);
-            margin-right: 15px;
-            font-weight: 600;
         }
 
-        /* --- CONTACT SECTION --- */
-        .contact-content {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
+        .project-links a:hover {
+            color: var(--accent-color);
         }
 
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-top: 30px;
-        }
-
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .contact-item i {
+        .project-card h3 {
             font-size: 1.5rem;
-            color: var(--accent);
-            margin-bottom: 10px;
+            margin-bottom: 1rem;
+            transition: var(--transition-smooth);
         }
 
-        /* --- FOOTER --- */
+        .project-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+        }
+
+        /* =========================================
+           8. Footer & Contact
+           ========================================= */
         footer {
             text-align: center;
-            padding: 40px 0;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            color: var(--text-secondary);
-            font-size: 0.9rem;
+            padding: 4rem 0;
+            border-top: 1px solid var(--surface-border);
+            margin-top: 4rem;
         }
 
-        /* --- MOBILE RESPONSIVENESS --- */
+        .contact-cta {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           9. Reveal Animations (Triggered via JS)
+           ========================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
-            .hero-content h1 { font-size: 2.5rem; }
-            .timeline::after { left: 31px; }
-            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
-            .timeline-item::after { left: 21px; }
-            .left { text-align: left; }
-            .nav-links { display: none; } /* Simplified for single file */
+            .nav-links {
+                display: none; /* Hide on mobile for simplicity in this demo */
+            }
+            .section-title::after {
+                display: none;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+                display: block;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Navigation -->
     <nav>
-        <div class="container nav-container">
+        <div class="container nav-content">
             <a href="#" class="logo">SK.</a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Work</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="hero">
-        <div class="container hero-content">
-            <p>Hello, I'm</p>
-            <h1>Sriyash Kothekar</h1>
-            <p>I am a <span class="typewriter">Customer Success Engineer</span></p>
-            <div class="cta-group">
-                <a href="#projects" class="btn">View Projects</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience">
-        <div class="container">
-            <h2>Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item left">
-                    <div class="content">
-                        <span class="date">Apr 2025 - Dec 2025</span>
-                        <h3>Merchant Success Engineer</h3>
-                        <p style="color: #94a3b8; font-size: 0.9rem;">Appstle Inc. (Remote)</p>
-                        <p style="margin-top: 10px;">Supported 450+ Shopify merchants, resolved technical UX issues, and customized landing pages using HTML, CSS, and Liquid.</p>
-                    </div>
-                </div>
-                <div class="timeline-item right">
-                    <div class="content">
-                        <span class="date">Apr 2025 - Nov 2025</span>
-                        <h3>Research Intern</h3>
-                        <p style="color: #94a3b8; font-size: 0.9rem;">IIT Indore</p>
-                        <p style="margin-top: 10px;">Executed Hydrogen-Ammonia mixing studies using advanced optical imaging (Schlieren) and data quantification.</p>
-                    </div>
-                </div>
-                <div class="timeline-item left">
-                    <div class="content">
-                        <span class="date">Jun 2024 - Jul 2024</span>
-                        <h3>Junior Executive Intern</h3>
-                        <p style="color: #94a3b8; font-size: 0.9rem;">GAIL (Vijaipur)</p>
-                        <p style="margin-top: 10px;">Performed root-cause analysis on rotary equipment and validated Green Hydrogen P&ID systems.</p>
-                    </div>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-content reveal active">
+                <span class="greeting">Hi, my name is</span>
+                <h1 class="title">Sriyash Kothekar.</h1>
+                <h2 class="subtitle">I optimize the e-commerce experience.</h2>
+                <p class="hero-desc">
+                    I'm a Customer-focused UI Engineer & Merchant Success Specialist. I specialize in building custom Shopify storefronts, debugging complex front-end UI issues, and developing tools that analyze customer behavior to drive retention for SaaS products.
+                </p>
+                <div class="cta-buttons">
+                    <a href="mailto:sriyashkothekar9@gmail.com" class="btn btn-primary">Get In Touch</a>
+                    <a href="#projects" class="btn btn-outline">View My Work</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </header>
 
-    <section id="projects">
-        <div class="container">
-            <h2>Featured Projects</h2>
-            <div class="project-grid">
-                
-                <div class="project-card">
-                    <div class="project-info">
-                        <h3>Heritage Preserves <i class="fab fa-shopify"></i></h3>
-                        <span style="font-size: 0.8rem; color: var(--accent); display:block; margin-bottom:10px;">HTML / CSS / Liquid</span>
-                        <p>A fully functional Shopify store for organic products. Features custom theme modifications, responsive UI debugging, and app integrations.</p>
-                        <div class="project-links">
-                            <a href="https://heritage-preserves.myshopify.com/" target="_blank">Visit Store <i class="fas fa-external-link-alt"></i></a>
-                            <span style="font-size: 0.8rem; color: #64748b;">(Pwd: 3456)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-info">
-                        <h3>MarketPulse Terminal <i class="fas fa-chart-line"></i></h3>
-                        <span style="font-size: 0.8rem; color: var(--accent); display:block; margin-bottom:10px;">JS / Plotly.js / Finance</span>
-                        <p>Browser-based financial analytics tool. visualizing FX-adjusted asset returns and Put-Call Ratio (PCR) sentiment analysis for traders.</p>
-                        <div class="project-links">
-                            <a href="#" target="_blank">View Demo <i class="fas fa-play-circle"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-info">
-                        <h3>Thermoelectric Generator <i class="fas fa-microchip"></i></h3>
-                        <span style="font-size: 0.8rem; color: var(--accent); display:block; margin-bottom:10px;">Python / ANSYS / SolidWorks</span>
-                        <p>Institute-funded engineering project. Used Python for thermal data modeling to validate ANSYS simulations, achieving 15% higher efficiency.</p>
-                        <div class="project-links">
-                            <a href="#" target="_blank">View Docs <i class="fas fa-file-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="skills" style="background-color: #162032;">
-        <div class="container">
-            <h2>Technical Skills</h2>
+        <!-- Skills Section -->
+        <section id="about" class="reveal">
+            <h2 class="section-title"><span>01.</span> Technical Arsenal</h2>
             <div class="skills-grid">
+                <div class="skill-tag">HTML5 & CSS3</div>
+                <div class="skill-tag">Liquid (Shopify)</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">UI Debugging</div>
+                <div class="skill-tag">Python & C++</div>
+                <div class="skill-tag">Chrome DevTools</div>
+                <div class="skill-tag">SaaS Workflows</div>
+                <div class="skill-tag">Data Analytics</div>
+                <div class="skill-tag">Git & GitHub</div>
+                <div class="skill-tag">Ticket Management</div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="reveal">
+            <h2 class="section-title"><span>02.</span> Professional Experience</h2>
+            <div class="timeline">
                 
-                <div class="skill-card">
-                    <i class="fas fa-headset"></i>
-                    <h3>Customer Success</h3>
-                    <div class="skill-tags">
-                        <span>Ticket Resolution</span>
-                        <span>Issue Replication</span>
-                        <span>Technical Documentation</span>
-                        <span>Root Cause Analysis</span>
-                    </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">Apr 2024 — Aug 2025</div>
+                    <div class="timeline-role">Merchant Success Engineer</div>
+                    <div class="timeline-company">Appstle Inc.</div>
+                    <ul class="timeline-desc">
+                        <li>Supported 450+ Shopify merchants across complex subscriptions, memberships, loyalty programs, and bundles.</li>
+                        <li>Customized and optimized Shopify landing and bundle pages using HTML, CSS, and Liquid.</li>
+                        <li>Resolved deep technical and UX issues directly impacting store performance and user retention.</li>
+                    </ul>
                 </div>
 
-                <div class="skill-card">
-                    <i class="fas fa-code"></i>
-                    <h3>Web Development</h3>
-                    <div class="skill-tags">
-                        <span>HTML5 & CSS3</span>
-                        <span>JavaScript (ES6+)</span>
-                        <span>Shopify / Liquid</span>
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">May 2025 — July 2025</div>
+                    <div class="timeline-role">Research Associate - Customer Analytics</div>
+                    <div class="timeline-company">IIT Guwahati</div>
+                    <ul class="timeline-desc">
+                        <li>Developed a customer segmentation system to analyze purchasing behavior and identify high-value/at-risk merchants.</li>
+                        <li>Structured and analyzed datasets using clustering techniques to build insights for SaaS analytics features.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">July 2024</div>
+                    <div class="timeline-role">Project Associate</div>
+                    <div class="timeline-company">Crompton Greaves Ltd.</div>
+                    <ul class="timeline-desc">
+                        <li>Reviewed customer feedback and coordinated with technical teams to identify and resolve product defects.</li>
+                        <li>Documented common UI problems and system observations during testing to improve internal knowledge bases.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="reveal">
+            <h2 class="section-title"><span>03.</span> Featured Work</h2>
+            <div class="projects-grid">
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-icon">🛍️</div>
+                        <div class="project-links">
+                            <a href="https://xhpswe-md.myshopify.com/" target="_blank">Live Store</a>
+                        </div>
+                    </div>
+                    <h3>Shopify Storefront Setup</h3>
+                    <p>A fully configured test environment to understand merchant workflows and page-builder integrations. Investigated and resolved UI issues using custom CSS overrides. (Password: <strong>sriyashk</strong>)</p>
+                    <div class="tech-stack">
+                        <span>Shopify</span>
+                        <span>Liquid</span>
+                        <span>HTML/CSS</span>
                         <span>Chrome DevTools</span>
                     </div>
                 </div>
 
-                <div class="skill-card">
-                    <i class="fas fa-cogs"></i>
-                    <h3>Engineering & Tools</h3>
-                    <div class="skill-tags">
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-icon">📊</div>
+                        <div class="project-links">
+                            <a href="https://github.com/sriyashkothekar-spec/E-Commerce-Customer-Segmentation" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+                    <h3>Customer Segmentation Tool</h3>
+                    <p>A logic-driven system that analyzes purchasing patterns to identify high-value customer groups. Features a custom lightweight HTML/CSS visualization interface for merchants.</p>
+                    <div class="tech-stack">
                         <span>Python</span>
-                        <span>ANSYS Fluent</span>
-                        <span>SolidWorks</span>
-                        <span>GitHub</span>
+                        <span>Data Analytics</span>
+                        <span>CSS Grid</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-icon">🎫</div>
+                        <div class="project-links">
+                            <a href="https://github.com/sriyashkothekar-spec" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+                    <h3>SaaS Support Dashboard</h3>
+                    <p>Simulated ticket creation, issue tracking, and resolution workflows. Designed interactive UI components for organizing support requests using raw HTML and CSS.</p>
+                    <div class="tech-stack">
+                        <span>UI/UX Design</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
                     </div>
                 </div>
 
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
-    <section id="contact">
-        <div class="container contact-content">
-            <h2>Get In Touch</h2>
-            <p>Currently open for Customer Success and Technical Support roles.</p>
-            
-            <div class="contact-info">
-                <div class="contact-item">
-                    <a href="mailto:sriyashkothekar1706@gmail.com">
-                        <i class="fas fa-envelope"></i>
-                        <span>Email Me</span>
-                    </a>
-                </div>
-                <div class="contact-item">
-                    <a href="https://github.com/sriyashkothekar-spec" target="_blank">
-                        <i class="fab fa-github"></i>
-                        <span>GitHub</span>
-                    </a>
-                </div>
-                <div class="contact-item">
-                    <a href="tel:+917024908655">
-                        <i class="fas fa-phone"></i>
-                        <span>+91 70249 08655</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
+    <!-- Footer -->
+    <footer id="contact" class="reveal">
         <div class="container">
-            <p>&copy; 2026 Sriyash Kothekar. All rights reserved.</p>
+            <h2 class="contact-cta">Let's Build Something.</h2>
+            <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
+                Currently open to new opportunities in Front-End Engineering and Technical Customer Success. Whether you have a question or just want to say hi, my inbox is open.
+            </p>
+            
+            <a href="mailto:sriyashkothekar9@gmail.com" class="btn btn-primary" style="margin-top: 2rem;">Say Hello</a>
+
+            <div class="social-links">
+                <a href="https://github.com/sriyashkothekar-spec" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/sriyash-kothekar" target="_blank">LinkedIn</a>
+                <a href="mailto:sriyashkothekar9@gmail.com">Email</a>
+            </div>
+            
+            <p style="color: var(--surface-border); margin-top: 4rem; font-size: 0.9rem;">
+                Built from scratch by Sriyash Kothekar.
+            </p>
         </div>
     </footer>
 
+    <!-- Intersection Observer JS for Scroll Animations -->
     <script>
-        // Smooth Scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Stop observing once revealed
+                        // observer.unobserve(entry.target); 
+                    }
                 });
+            }, {
+                threshold: 0.15, // Trigger when 15% of the element is visible
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
             });
         });
-
-        // Simple Typewriter Effect
-        const textElement = document.querySelector('.typewriter');
-        const phrases = ["Customer Success Engineer", "Shopify Specialist", "Mechanical Engineer", "Tech Support Pro"];
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-
-        function type() {
-            const currentPhrase = phrases[phraseIndex];
-            
-            if (isDeleting) {
-                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                isDeleting = true;
-                setTimeout(type, 2000); // Pause at end
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                setTimeout(type, 500);
-            } else {
-                setTimeout(type, isDeleting ? 100 : 150);
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', type);
     </script>
 </body>
 </html>
